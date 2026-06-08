@@ -804,3 +804,22 @@ Thumbs.db
 .mekong/*.sqlite3
 .mekong/events.jsonl
 .mekong/*.db
+
+# Private data (symlinks to LIVE)
+.agents  # Runtime state in LIVE
+
+# Large nested monorepo
+packages/cleo-new/
+
+# Sensitive
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
