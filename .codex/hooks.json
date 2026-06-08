@@ -1,0 +1,94 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/pre-tool-use-guard.cjs'",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/post-edit-simplify-reminder.cjs'",
+            "timeout": 1500
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/pre-compact-state-saver.cjs'",
+            "timeout": 1500
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/session-init.cjs'",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/dev-rules-reminder.cjs'",
+            "timeout": 1500
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/subagent-init.cjs'",
+            "timeout": 2000
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/cook-after-plan-reminder.cjs'",
+            "timeout": 1500
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/mac/mekong-cli-public/.codex/hooks/stop-checkpoint.cjs'",
+            "timeout": 3000
+          }
+        ]
+      }
+    ]
+  }
+}

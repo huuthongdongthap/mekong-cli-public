@@ -1,0 +1,1 @@
+/Users/mac/mekong-cli/.claude/commands/test.md

@@ -1,0 +1,465 @@
+/**
+ * Tests for path resolution.
+ * @epic T4454
+ * @task T4458
+ */
+
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import envPaths from 'env-paths';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  getAgentOutputsAbsolute,
+  getAgentOutputsDir,
+  getBackupDir,
+  getCleoDir,
+  getCleoDirAbsolute,
+  getCleoHome,
+  getConfigPath,
+  getGlobalConfigPath,
+  getManifestArchivePath,
+  getManifestPath,
+  getProjectRoot,
+  getTaskPath,
+  isAbsolutePath,
+  resolveProjectPath,
+} from '../paths.js';
+
+describe('getCleoHome', () => {
+  const origEnv = process.env['CLEO_HOME'];
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_HOME'] = origEnv;
+    } else {
+      delete process.env['CLEO_HOME'];
+    }
+  });
+
+  it('defaults to OS-appropriate env-paths data dir', () => {
+    delete process.env['CLEO_HOME'];
+    expect(getCleoHome()).toBe(envPaths('cleo', { suffix: '' }).data);
+  });
+
+  it('respects CLEO_HOME env var', () => {
+    process.env['CLEO_HOME'] = '/custom/cleo';
+    expect(getCleoHome()).toBe(resolve('/custom/cleo'));
+  });
+});
+
+describe('getCleoDir', () => {
+  const origEnv = process.env['CLEO_DIR'];
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_DIR'] = origEnv;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+  });
+
+  it('defaults to .cleo', () => {
+    delete process.env['CLEO_DIR'];
+    expect(getCleoDir()).toBe('.cleo');
+  });
+
+  it('respects CLEO_DIR env var', () => {
+    process.env['CLEO_DIR'] = '/custom/data';
+    expect(getCleoDir()).toBe('/custom/data');
+  });
+});
+
+describe('getCleoDirAbsolute', () => {
+  const origEnv = process.env['CLEO_DIR'];
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_DIR'] = origEnv;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+  });
+
+  it('resolves relative path against cwd', () => {
+    delete process.env['CLEO_DIR'];
+    const result = getCleoDirAbsolute('/my/project');
+    expect(result).toBe(resolve('/my/project', '.cleo'));
+  });
+
+  it('returns absolute CLEO_DIR as-is', () => {
+    process.env['CLEO_DIR'] = '/absolute/data';
+    expect(getCleoDirAbsolute('/my/project')).toBe('/absolute/data');
+  });
+});
+
+describe('getProjectRoot', () => {
+  const origEnvDir = process.env['CLEO_DIR'];
+  const origEnvRoot = process.env['CLEO_ROOT'];
+  let tempDir: string;
+
+  beforeEach(() => {
+    delete process.env['CLEO_DIR'];
+    delete process.env['CLEO_ROOT'];
+    tempDir = join(tmpdir(), `cleo-root-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    mkdirSync(join(tempDir, '.cleo'), { recursive: true });
+    // validateProjectRoot requires .git/ sibling (legacy-fallback path).
+    mkdirSync(join(tempDir, '.git'), { recursive: true });
+  });
+
+  afterEach(() => {
+    if (origEnvDir !== undefined) {
+      process.env['CLEO_DIR'] = origEnvDir;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+    if (origEnvRoot !== undefined) {
+      process.env['CLEO_ROOT'] = origEnvRoot;
+    } else {
+      delete process.env['CLEO_ROOT'];
+    }
+    try {
+      rmSync(tempDir, { recursive: true, force: true });
+    } catch {
+      /* ignore */
+    }
+  });
+
+  it('returns the directory containing .cleo/ when called with that directory', () => {
+    const result = getProjectRoot(tempDir);
+    expect(result).toBe(resolve(tempDir));
+  });
+
+  it('respects CLEO_ROOT env var — bypasses walk entirely', () => {
+    process.env['CLEO_ROOT'] = '/custom/root';
+    expect(getProjectRoot()).toBe('/custom/root');
+  });
+});
+
+describe('resolveProjectPath', () => {
+  const origEnvDir = process.env['CLEO_DIR'];
+  const origEnvRoot = process.env['CLEO_ROOT'];
+  let projectDir: string;
+
+  beforeEach(() => {
+    delete process.env['CLEO_DIR'];
+    delete process.env['CLEO_ROOT'];
+    projectDir = join(
+      tmpdir(),
+      `cleo-resolve-test-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    );
+    mkdirSync(join(projectDir, '.cleo'), { recursive: true });
+    // validateProjectRoot requires .git/ sibling (legacy-fallback path).
+    mkdirSync(join(projectDir, '.git'), { recursive: true });
+  });
+
+  afterEach(() => {
+    if (origEnvDir !== undefined) {
+      process.env['CLEO_DIR'] = origEnvDir;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+    if (origEnvRoot !== undefined) {
+      process.env['CLEO_ROOT'] = origEnvRoot;
+    } else {
+      delete process.env['CLEO_ROOT'];
+    }
+    try {
+      rmSync(projectDir, { recursive: true, force: true });
+    } catch {
+      /* ignore */
+    }
+  });
+
+  it('returns absolute paths unchanged', () => {
+    // Absolute paths are returned as-is without calling getProjectRoot
+    expect(resolveProjectPath('/absolute/path', projectDir)).toBe('/absolute/path');
+  });
+
+  it('resolves relative paths against project root', () => {
+    const result = resolveProjectPath('src/index.ts', projectDir);
+    expect(result).toBe(resolve(projectDir, 'src', 'index.ts'));
+  });
+
+  it('expands tilde to home directory', () => {
+    // Tilde expansion does not call getProjectRoot
+    const result = resolveProjectPath('~/documents', projectDir);
+    expect(result).toBe(join(homedir(), 'documents'));
+  });
+});
+
+describe('path helper functions', () => {
+  const origEnv = process.env['CLEO_DIR'];
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_DIR'] = origEnv;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+  });
+
+  it('getTodoPath returns correct path', () => {
+    delete process.env['CLEO_DIR'];
+    expect(getTaskPath('/my/project')).toBe(join(resolve('/my/project'), '.cleo', 'tasks.db'));
+  });
+
+  it('getConfigPath returns correct path', () => {
+    delete process.env['CLEO_DIR'];
+    expect(getConfigPath('/my/project')).toBe(join(resolve('/my/project'), '.cleo', 'config.json'));
+  });
+
+  it('getBackupDir returns correct path', () => {
+    delete process.env['CLEO_DIR'];
+    expect(getBackupDir('/my/project')).toBe(
+      join(resolve('/my/project'), '.cleo', 'backups', 'operational'),
+    );
+  });
+
+  it('getGlobalConfigPath returns correct path', () => {
+    const origHome = process.env['CLEO_HOME'];
+    delete process.env['CLEO_HOME'];
+    const expectedBase = envPaths('cleo', { suffix: '' }).data;
+    expect(getGlobalConfigPath()).toBe(join(expectedBase, 'config.json'));
+    if (origHome !== undefined) process.env['CLEO_HOME'] = origHome;
+    else delete process.env['CLEO_HOME'];
+  });
+});
+
+// ============================================================================
+// Agent Outputs Path Tests
+// ============================================================================
+
+describe('getAgentOutputsDir', () => {
+  const origEnv = process.env['CLEO_DIR'];
+  let tempDir: string;
+
+  beforeEach(() => {
+    delete process.env['CLEO_DIR'];
+    tempDir = join(tmpdir(), `cleo-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    mkdirSync(join(tempDir, '.cleo'), { recursive: true });
+    // validateProjectRoot requires .git/ sibling (legacy-fallback path).
+    mkdirSync(join(tempDir, '.git'), { recursive: true });
+  });
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_DIR'] = origEnv;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+    try {
+      rmSync(tempDir, { recursive: true, force: true });
+    } catch {
+      /* ignore */
+    }
+  });
+
+  it('returns default when no config exists', () => {
+    expect(getAgentOutputsDir(tempDir)).toBe('.cleo/agent-outputs');
+  });
+
+  it('reads agentOutputs.directory from config', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        agentOutputs: { directory: 'custom/outputs' },
+      }),
+    );
+    expect(getAgentOutputsDir(tempDir)).toBe('custom/outputs');
+  });
+
+  it('reads agentOutputs as plain string from config', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        agentOutputs: 'my-outputs',
+      }),
+    );
+    expect(getAgentOutputsDir(tempDir)).toBe('my-outputs');
+  });
+
+  it('falls back to research.outputDir (deprecated)', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        research: { outputDir: 'research/out' },
+      }),
+    );
+    expect(getAgentOutputsDir(tempDir)).toBe('research/out');
+  });
+
+  it('falls back to directories.agentOutputs (deprecated)', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        directories: { agentOutputs: 'dirs/out' },
+      }),
+    );
+    expect(getAgentOutputsDir(tempDir)).toBe('dirs/out');
+  });
+
+  it('uses priority order: agentOutputs > research > directories', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        agentOutputs: { directory: 'first' },
+        research: { outputDir: 'second' },
+        directories: { agentOutputs: 'third' },
+      }),
+    );
+    expect(getAgentOutputsDir(tempDir)).toBe('first');
+  });
+
+  it('falls back to default on invalid config JSON', () => {
+    writeFileSync(join(tempDir, '.cleo', 'config.json'), 'not valid json');
+    expect(getAgentOutputsDir(tempDir)).toBe('.cleo/agent-outputs');
+  });
+});
+
+describe('getAgentOutputsAbsolute', () => {
+  const origEnv = process.env['CLEO_DIR'];
+  let tempDir: string;
+
+  beforeEach(() => {
+    delete process.env['CLEO_DIR'];
+    tempDir = join(tmpdir(), `cleo-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    mkdirSync(join(tempDir, '.cleo'), { recursive: true });
+    // validateProjectRoot requires .git/ sibling (legacy-fallback path).
+    mkdirSync(join(tempDir, '.git'), { recursive: true });
+  });
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_DIR'] = origEnv;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+    try {
+      rmSync(tempDir, { recursive: true, force: true });
+    } catch {
+      /* ignore */
+    }
+  });
+
+  it('resolves default to absolute path', () => {
+    const result = getAgentOutputsAbsolute(tempDir);
+    expect(result).toBe(join(tempDir, '.cleo', 'agent-outputs'));
+  });
+
+  it('returns absolute config path as-is', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        agentOutputs: { directory: '/absolute/outputs' },
+      }),
+    );
+    expect(getAgentOutputsAbsolute(tempDir)).toBe('/absolute/outputs');
+  });
+});
+
+describe('getManifestPath — core/paths', () => {
+  const origEnv = process.env['CLEO_DIR'];
+  let tempDir: string;
+
+  beforeEach(() => {
+    delete process.env['CLEO_DIR'];
+    tempDir = join(tmpdir(), `cleo-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    mkdirSync(join(tempDir, '.cleo'), { recursive: true });
+    // validateProjectRoot requires .git/ sibling (legacy-fallback path).
+    mkdirSync(join(tempDir, '.git'), { recursive: true });
+  });
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_DIR'] = origEnv;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+    try {
+      rmSync(tempDir, { recursive: true, force: true });
+    } catch {
+      /* ignore */
+    }
+  });
+
+  it('returns default manifest path', () => {
+    const result = getManifestPath(tempDir);
+    // Legacy flat-file default (ADR-027: new writes go to pipeline_manifest)
+    expect(result).toBe(join(tempDir, '.cleo', 'agent-outputs', ['MANIFEST', 'jsonl'].join('.')));
+  });
+
+  it('respects custom output directory', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        agentOutputs: { directory: 'custom/out' },
+      }),
+    );
+    const result = getManifestPath(tempDir);
+    expect(result).toBe(join(tempDir, 'custom', 'out', ['MANIFEST', 'jsonl'].join('.')));
+  });
+
+  it('respects custom manifest filename', () => {
+    writeFileSync(
+      join(tempDir, '.cleo', 'config.json'),
+      JSON.stringify({
+        agentOutputs: { manifestFile: 'custom-manifest.jsonl' },
+      }),
+    );
+    const result = getManifestPath(tempDir);
+    expect(result).toBe(join(tempDir, '.cleo', 'agent-outputs', 'custom-manifest.jsonl'));
+  });
+});
+
+describe('getManifestArchivePath', () => {
+  const origEnv = process.env['CLEO_DIR'];
+  let tempDir: string;
+
+  beforeEach(() => {
+    delete process.env['CLEO_DIR'];
+    tempDir = join(tmpdir(), `cleo-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    mkdirSync(join(tempDir, '.cleo'), { recursive: true });
+    // validateProjectRoot requires .git/ sibling (legacy-fallback path).
+    mkdirSync(join(tempDir, '.git'), { recursive: true });
+  });
+
+  afterEach(() => {
+    if (origEnv !== undefined) {
+      process.env['CLEO_DIR'] = origEnv;
+    } else {
+      delete process.env['CLEO_DIR'];
+    }
+    try {
+      rmSync(tempDir, { recursive: true, force: true });
+    } catch {
+      /* ignore */
+    }
+  });
+
+  it('returns default archive path', () => {
+    const result = getManifestArchivePath(tempDir);
+    expect(result).toBe(join(tempDir, '.cleo', 'agent-outputs', 'MANIFEST.archive.jsonl'));
+  });
+});
+
+describe('isAbsolutePath', () => {
+  it('recognizes POSIX absolute paths', () => {
+    expect(isAbsolutePath('/usr/local')).toBe(true);
+  });
+
+  it('recognizes Windows drive letter paths', () => {
+    expect(isAbsolutePath('C:\\Users')).toBe(true);
+    expect(isAbsolutePath('D:/data')).toBe(true);
+  });
+
+  it('recognizes UNC paths', () => {
+    expect(isAbsolutePath('\\\\server\\share')).toBe(true);
+  });
+
+  it('rejects relative paths', () => {
+    expect(isAbsolutePath('.cleo')).toBe(false);
+    expect(isAbsolutePath('src/index.ts')).toBe(false);
+    expect(isAbsolutePath('./local')).toBe(false);
+  });
+});
