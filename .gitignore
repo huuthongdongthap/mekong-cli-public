@@ -77,3 +77,7 @@ supabase/
 
 # Regions
 regions/
+.mekong/*/
+
+# Scripts (migration/debug — not runtime)
+scripts/
