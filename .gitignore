@@ -46,10 +46,6 @@ observability/data/
 data/signals.sqlite
 posthog-data/
 
-# Private engine code (stays in LIVE)
-src/
-tests/
-
 # Internal docs
 docs/revenue-strategy/
 docs/competitor-analysis/

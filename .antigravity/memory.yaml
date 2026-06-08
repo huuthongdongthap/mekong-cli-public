@@ -1,0 +1,8 @@
+# Anti-Gravity 2.0 Memory Retention Architecture
+memory:
+  max_session_summaries: 10
+  vector_store:
+    enabled: false
+  sqlite:
+    vacuum_on_start: true
+    journal_mode: "WAL"

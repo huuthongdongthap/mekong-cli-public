@@ -1,0 +1,11 @@
+# Anti-Gravity 2.0 System Configuration
+system:
+  startup_timeout_ms: 2000
+  default_persistence: "sqlite"
+  max_iterations: 15
+  temp_dir: ".git/antigravity/tmp"
+
+runtime:
+  thread_pool_size: 8
+  enable_metal_acceleration: true
+  max_kv_cache_tokens: 32768

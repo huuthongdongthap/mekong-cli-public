@@ -1,0 +1,15 @@
+# Anti-Gravity 2.0 Agent Executable Tools Configuration
+tools:
+  shell:
+    enabled: true
+    sandbox: "bubblewrap"
+    timeout_ms: 30000
+    approval_required: true
+  patch:
+    enabled: true
+    engine: "ast-grep"
+    approval_required: false
+  ripgrep:
+    enabled: true
+    binary_path: "rg"
+    approval_required: false

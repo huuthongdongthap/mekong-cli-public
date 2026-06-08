@@ -1,0 +1,19 @@
+# Anti-Gravity 2.0 Routing Policies
+routing:
+  default_provider: "local"
+  escalation_threshold: 0.85
+  max_local_token_budget: 16384
+  
+  heuristics:
+    force_local_keywords:
+      - "format"
+      - "ripgrep"
+      - "ast-grep"
+      - "check syntax"
+      - "run tests"
+      - "git status"
+    force_cloud_keywords:
+      - "refactor architecture"
+      - "audit security"
+      - "migrate framework"
+      - "reason performance bottleneck"
