@@ -1,0 +1,105 @@
+{
+  "id": "mekong-cli",
+  "version": "1.0.0",
+  "layer": "ops",
+  "chapter": "九變 — Nine Variations",
+  "display": {
+    "name_en": "Mekong CLI",
+    "icon": "",
+    "description_en": "Configure Mekong CLI command defaults and autonomous execution policy"
+  },
+  "execution": {
+    "agents": [
+      "devops",
+      "planner"
+    ],
+    "hub": "ops-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 3,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string",
+        "description": "Natural language task description"
+      },
+      "provider": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "codex",
+          "claude",
+          "gemini",
+          "opencode",
+          "aider"
+        ],
+        "description": "Preferred execution provider"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "plan",
+          "auto"
+        ],
+        "description": "Whether to only plan or configure autonomous execution"
+      },
+      "sandbox": {
+        "type": "string",
+        "enum": [
+          "read-only",
+          "workspace-write",
+          "danger-full-access"
+        ],
+        "description": "Codex sandbox mode"
+      },
+      "approval_policy": {
+        "type": "string",
+        "enum": [
+          "untrusted",
+          "on-request",
+          "never"
+        ],
+        "description": "Codex approval policy"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "command_config": {
+        "type": "object",
+        "description": "Effective command/adapter configuration"
+      },
+      "auto_command": {
+        "type": "string",
+        "description": "Resolved autonomous provider command"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "healthy",
+          "degraded",
+          "down",
+          "completed"
+        ]
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

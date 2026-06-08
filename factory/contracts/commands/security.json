@@ -1,0 +1,80 @@
+{
+  "id": "security",
+  "version": "1.0.0",
+  "layer": "ops",
+  "chapter": "九變 — Nine Variations",
+  "display": {
+    "name_en": "Security",
+    "icon": "",
+    "description_en": "Security scan — vulnerabilities, secrets, OWASP compliance"
+  },
+  "execution": {
+    "agents": [
+      "security-reviewer"
+    ],
+    "hub": "ops-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "scan_type": {
+        "type": "string",
+        "enum": [
+          "dependency",
+          "code",
+          "config",
+          "full"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "vulnerabilities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "severity": {
+              "type": "string"
+            },
+            "package": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "secrets_found": {
+        "type": "integer"
+      },
+      "owasp_score": {
+        "type": "number"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "proposal",
+  "version": "1.0.0",
+  "layer": "product",
+  "chapter": "謀攻 — Attack by Stratagem",
+  "display": {
+    "name_en": "Proposal",
+    "icon": "",
+    "description_en": "Proposal generator"
+  },
+  "execution": {
+    "agents": [
+      "pm",
+      "planner"
+    ],
+    "hub": "product-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 3,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string",
+        "description": "Natural language task description"
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "feature",
+          "module",
+          "system"
+        ],
+        "description": "Scope level"
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "requirements": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "effort_estimate": {
+        "type": "string",
+        "description": "Effort in hours/days"
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

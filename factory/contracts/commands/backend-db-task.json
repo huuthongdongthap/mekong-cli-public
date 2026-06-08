@@ -1,0 +1,78 @@
+{
+  "id": "backend-db-task",
+  "version": "1.0.0",
+  "layer": "engineering",
+  "chapter": "軍爭 — Military Contention",
+  "display": {
+    "name_en": "Backend Db Task",
+    "icon": "",
+    "description_en": "Backend DB task  schema change, migration, seed, verify in 10 min"
+  },
+  "execution": {
+    "agents": [
+      "fullstack-developer",
+      "code-reviewer"
+    ],
+    "hub": "engineering-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 3,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string",
+        "description": "Natural language task description"
+      },
+      "file_paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Target files"
+      },
+      "language": {
+        "type": "string",
+        "description": "Programming language"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "files_modified": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "tests_status": {
+        "type": "string",
+        "enum": [
+          "passing",
+          "failing",
+          "skipped"
+        ]
+      },
+      "lines_changed": {
+        "type": "integer"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

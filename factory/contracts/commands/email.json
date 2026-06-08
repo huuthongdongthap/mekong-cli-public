@@ -1,0 +1,78 @@
+{
+  "id": "email",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Email",
+    "icon": "",
+    "description_en": "Email sequences — drip campaigns, newsletters, transactional"
+  },
+  "execution": {
+    "agents": [
+      "editor",
+      "cmo"
+    ],
+    "hub": "marketing-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "email_type": {
+        "type": "string",
+        "enum": [
+          "drip",
+          "newsletter",
+          "transactional",
+          "cold"
+        ]
+      },
+      "sequence_length": {
+        "type": "integer"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "emails": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "subject": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "send_day": {
+              "type": "integer"
+            },
+            "cta": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

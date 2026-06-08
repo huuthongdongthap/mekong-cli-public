@@ -1,0 +1,81 @@
+{
+  "id": "refactor",
+  "version": "1.0.0",
+  "layer": "engineering",
+  "chapter": "軍爭 — Military Contention",
+  "display": {
+    "name_en": "Refactor",
+    "icon": "",
+    "description_en": "Refactor code — improve structure without changing behavior"
+  },
+  "execution": {
+    "agents": [
+      "fullstack-developer",
+      "code-reviewer"
+    ],
+    "hub": "engineering-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 3,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "file",
+          "module",
+          "system"
+        ]
+      },
+      "target_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "files_modified": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "lines_removed": {
+        "type": "integer"
+      },
+      "complexity_reduction": {
+        "type": "string"
+      },
+      "tests_passing": {
+        "type": "boolean"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": [
+      {
+        "pattern": ".*",
+        "suggest": "test",
+        "target_layer": "engineering"
+      }
+    ]
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

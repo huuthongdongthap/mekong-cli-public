@@ -1,0 +1,20 @@
+
+> @mekongcli/openclaw-engine@1.0.0 build /Users/mac/Downloads/mekong-cli-public/packages/openclaw-engine
+> tsup src/sdk.ts --format esm,cjs --dts
+
+CLI Building entry: src/sdk.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: /Users/mac/Downloads/mekong-cli-public/packages/openclaw-engine/tsup.config.ts
+CLI Target: es2022
+CLI Cleaning output folder
+ESM Build start
+CJS Build start
+ESM dist/sdk.js 8.51 KB
+ESM ⚡️ Build success in 9ms
+CJS dist/sdk.cjs 9.51 KB
+CJS ⚡️ Build success in 9ms
+DTS Build start
+DTS ⚡️ Build success in 657ms
+DTS dist/sdk.d.ts  5.92 KB
+DTS dist/sdk.d.cts 5.92 KB

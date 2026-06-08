@@ -1,0 +1,72 @@
+{
+  "id": "finance-collections",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Finance Collections",
+    "icon": "",
+    "description_en": "AR aging assessment, overdue invoice list, reminder emails, follow-up schedule. 3 commands, ~10 min."
+  },
+  "execution": {
+    "agents": [
+      "cmo",
+      "sales"
+    ],
+    "hub": "business-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 3,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string",
+        "description": "Natural language task description"
+      },
+      "target_audience": {
+        "type": "string",
+        "description": "Target customer segment"
+      },
+      "budget": {
+        "type": "number",
+        "description": "Budget allocation"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string"
+      },
+      "action_items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "metrics": {
+        "type": "object",
+        "description": "Key metrics and KPIs"
+      },
+      "roi_estimate": {
+        "type": "number",
+        "description": "Expected ROI"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "seo",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Seo",
+    "icon": "",
+    "description_en": "SEO analysis — keywords, rankings, optimization recommendations"
+  },
+  "execution": {
+    "agents": [
+      "researcher",
+      "cmo"
+    ],
+    "hub": "marketing-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "target_keywords": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "score": {
+        "type": "number"
+      },
+      "keywords": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "keyword": {
+              "type": "string"
+            },
+            "volume": {
+              "type": "integer"
+            },
+            "difficulty": {
+              "type": "number"
+            },
+            "position": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "recommendations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

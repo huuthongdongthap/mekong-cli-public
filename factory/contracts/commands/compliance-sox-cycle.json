@@ -1,0 +1,39 @@
+{
+  "id": "compliance-sox-cycle",
+  "version": "1.0.0",
+  "layer": "founder",
+  "chapter": "始計 — Initial Calculations",
+  "display": {
+    "name_en": "SOX Compliance Cycle",
+    "icon": "",
+    "description_en": "Full SOX cycle — SOX testing, ITGC, risk assessment, risk report"
+  },
+  "execution": {
+    "agents": ["internal-auditor", "compliance-officer", "risk-analyst"],
+    "hub": "compliance-hub",
+    "complexity": "complex",
+    "timeout_ms": 300000,
+    "credit_cost": 16,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": ["goal"],
+    "properties": {
+      "goal": { "type": "string", "description": "Natural language task" }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "result": { "type": "string" },
+      "artifacts": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "cascade": { "triggers": [] },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 100,
+    "max_credit_cost": 15
+  }
+}

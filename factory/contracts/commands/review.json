@@ -1,0 +1,88 @@
+{
+  "id": "review",
+  "version": "1.0.0",
+  "layer": "engineering",
+  "chapter": "軍爭 — Military Contention",
+  "display": {
+    "name_en": "Review",
+    "icon": "",
+    "description_en": "Code review with security, quality, and performance checks"
+  },
+  "execution": {
+    "agents": [
+      "code-reviewer"
+    ],
+    "hub": "engineering-hub",
+    "complexity": "simple",
+    "timeout_ms": 30000,
+    "credit_cost": 1,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "review_type": {
+        "type": "string",
+        "enum": [
+          "security",
+          "quality",
+          "performance",
+          "full"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "severity": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "approved": {
+        "type": "boolean"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 3
+  }
+}

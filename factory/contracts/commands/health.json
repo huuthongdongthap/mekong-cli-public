@@ -1,0 +1,79 @@
+{
+  "id": "health",
+  "version": "1.0.0",
+  "layer": "ops",
+  "chapter": "九變 — Nine Variations",
+  "display": {
+    "name_en": "Health",
+    "icon": "",
+    "description_en": "System health check — services, endpoints, dependencies"
+  },
+  "execution": {
+    "agents": [
+      "devops"
+    ],
+    "hub": "ops-hub",
+    "complexity": "simple",
+    "timeout_ms": 120000,
+    "credit_cost": 0,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "services": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "overall_status": {
+        "type": "string",
+        "enum": [
+          "healthy",
+          "degraded",
+          "down"
+        ]
+      },
+      "services": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "latency_ms": {
+              "type": "number"
+            },
+            "uptime_percent": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

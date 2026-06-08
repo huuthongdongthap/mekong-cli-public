@@ -1,0 +1,10 @@
+# Mekong Memory — Execution Context
+# Format: YAML list of memory entries
+# Each entry: goal, status, reflection, timestamp
+# Populated automatically during command execution
+
+- context: {}
+  goal: ""
+  status: ""
+  reflection: ""
+  timestamp: null

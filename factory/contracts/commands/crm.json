@@ -1,0 +1,69 @@
+{
+  "id": "crm",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Crm",
+    "icon": "",
+    "description_en": "CRM operations — contacts, deals, pipeline management"
+  },
+  "execution": {
+    "agents": [
+      "sales"
+    ],
+    "hub": "sales-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 1,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "add-contact",
+          "update-deal",
+          "pipeline-report",
+          "segment"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "contacts_affected": {
+        "type": "integer"
+      },
+      "deals_updated": {
+        "type": "integer"
+      },
+      "pipeline_value": {
+        "type": "number"
+      },
+      "next_actions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

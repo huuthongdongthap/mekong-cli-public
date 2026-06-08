@@ -1,0 +1,86 @@
+{
+  "id": "pricing",
+  "version": "1.0.0",
+  "layer": "product",
+  "chapter": "謀攻 — Attack by Stratagem",
+  "display": {
+    "name_en": "Pricing",
+    "icon": "",
+    "description_en": "Pricing strategy — competitive analysis, tier design, revenue modeling"
+  },
+  "execution": {
+    "agents": [
+      "strategist",
+      "cfo"
+    ],
+    "hub": "business-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 3,
+    "requires_approval": true
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "current_pricing": {
+        "type": "object"
+      },
+      "competitors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "tiers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number"
+            },
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "revenue_projection": {
+        "type": "object",
+        "properties": {
+          "monthly": {
+            "type": "number"
+          },
+          "annual": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

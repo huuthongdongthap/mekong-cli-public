@@ -1,0 +1,70 @@
+{
+  "id": "benchmark",
+  "version": "1.0.0",
+  "layer": "ops",
+  "chapter": "九變 — Nine Variations",
+  "display": {
+    "name_en": "Benchmark",
+    "icon": "",
+    "description_en": "Performance benchmark — latency, throughput, resource usage"
+  },
+  "execution": {
+    "agents": [
+      "devops"
+    ],
+    "hub": "ops-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 1,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "target": {
+        "type": "string"
+      },
+      "iterations": {
+        "type": "integer",
+        "default": 100
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "p50_ms": {
+        "type": "number"
+      },
+      "p95_ms": {
+        "type": "number"
+      },
+      "p99_ms": {
+        "type": "number"
+      },
+      "throughput_rps": {
+        "type": "number"
+      },
+      "memory_mb": {
+        "type": "number"
+      },
+      "cpu_percent": {
+        "type": "number"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

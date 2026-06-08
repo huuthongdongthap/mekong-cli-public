@@ -1,0 +1,80 @@
+{
+  "id": "code",
+  "version": "1.0.0",
+  "layer": "engineering",
+  "chapter": "軍爭 — Military Contention",
+  "display": {
+    "name_en": "Code",
+    "icon": "",
+    "description_en": "Write code for a specific task — focused implementation"
+  },
+  "execution": {
+    "agents": [
+      "fullstack-developer"
+    ],
+    "hub": "engineering-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "file_path": {
+        "type": "string"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "files_created": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "files_modified": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "lines_added": {
+        "type": "integer"
+      },
+      "lines_removed": {
+        "type": "integer"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": [
+      {
+        "pattern": ".*",
+        "suggest": "test",
+        "target_layer": "engineering"
+      },
+      {
+        "pattern": ".*",
+        "suggest": "review",
+        "target_layer": "engineering"
+      }
+    ]
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

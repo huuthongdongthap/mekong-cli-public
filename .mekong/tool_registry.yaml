@@ -1,0 +1,35 @@
+# Tool Registry — built-in tools available to agents
+# Format: YAML mapping of tool_name → config
+# Each tool has: command_template, description, endpoint, parameters, tags, tool_type
+
+file:list:
+  command_template: "ls -la {path}"
+  description: "List directory contents"
+  endpoint: ""
+  parameters: []
+  tags: [builtin]
+  tool_type: builtin
+
+file:read:
+  command_template: "cat {path}"
+  description: "Read file contents"
+  endpoint: ""
+  parameters: []
+  tags: [builtin]
+  tool_type: builtin
+
+file:write:
+  command_template: "echo '{content}' > {path}"
+  description: "Write content to file"
+  endpoint: ""
+  parameters: []
+  tags: [builtin]
+  tool_type: builtin
+
+git:diff:
+  command_template: "git diff {args}"
+  description: "Show git diff"
+  endpoint: ""
+  parameters: []
+  tags: [builtin]
+  tool_type: builtin

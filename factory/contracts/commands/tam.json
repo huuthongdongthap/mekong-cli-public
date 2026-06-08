@@ -1,0 +1,81 @@
+{
+  "id": "tam",
+  "version": "1.0.0",
+  "layer": "founder",
+  "chapter": "始計 — Initial Calculations",
+  "display": {
+    "name_en": "Tam",
+    "icon": "",
+    "description_en": "Total Addressable Market analysis — market sizing and segmentation"
+  },
+  "execution": {
+    "agents": [
+      "researcher",
+      "strategist"
+    ],
+    "hub": "business-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "market": {
+        "type": "string"
+      },
+      "geography": {
+        "type": "string"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "tam": {
+        "type": "number"
+      },
+      "sam": {
+        "type": "number"
+      },
+      "som": {
+        "type": "number"
+      },
+      "growth_rate": {
+        "type": "number"
+      },
+      "segments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "size": {
+              "type": "number"
+            },
+            "growth": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

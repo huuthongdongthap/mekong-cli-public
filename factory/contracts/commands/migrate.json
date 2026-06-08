@@ -1,0 +1,72 @@
+{
+  "id": "migrate",
+  "version": "1.0.0",
+  "layer": "engineering",
+  "chapter": "軍爭 — Military Contention",
+  "display": {
+    "name_en": "Migrate",
+    "icon": "",
+    "description_en": "Database migration — schema changes, data transforms"
+  },
+  "execution": {
+    "agents": [
+      "fullstack-developer"
+    ],
+    "hub": "engineering-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": true
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "database": {
+        "type": "string",
+        "enum": [
+          "d1",
+          "postgres",
+          "supabase"
+        ]
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "migration_file": {
+        "type": "string"
+      },
+      "tables_affected": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "rollback_available": {
+        "type": "boolean"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "fundraise",
+  "version": "1.0.0",
+  "layer": "founder",
+  "chapter": "始計 — Initial Calculations",
+  "display": {
+    "name_en": "Fundraise",
+    "icon": "",
+    "description_en": "Fundraise preparation — pitch deck, financial model, investor targeting"
+  },
+  "execution": {
+    "agents": [
+      "strategist",
+      "cfo"
+    ],
+    "hub": "founder-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 5,
+    "requires_approval": true
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "round": {
+        "type": "string",
+        "enum": [
+          "pre-seed",
+          "seed",
+          "series-a",
+          "series-b"
+        ]
+      },
+      "target_raise": {
+        "type": "number"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "pitch_deck_path": {
+        "type": "string"
+      },
+      "financial_model": {
+        "type": "object"
+      },
+      "investor_list": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "fit_score": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "valuation_range": {
+        "type": "object",
+        "properties": {
+          "low": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

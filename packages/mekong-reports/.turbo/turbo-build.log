@@ -1,0 +1,19 @@
+
+> @mekong/reports@0.1.0 build /Users/mac/Downloads/mekong-cli-public/packages/mekong-reports
+> tsup src/index.ts --format esm,cjs --dts --clean
+
+CLI Building entry: src/index.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Target: es2020
+CLI Cleaning output folder
+ESM Build start
+CJS Build start
+DTS Build start
+ESM dist/index.mjs 4.75 KB
+ESM ⚡️ Build success in 359ms
+CJS dist/index.js 5.89 KB
+CJS ⚡️ Build success in 359ms
+DTS ⚡️ Build success in 463ms
+DTS dist/index.d.mts 3.18 KB
+DTS dist/index.d.ts  3.18 KB

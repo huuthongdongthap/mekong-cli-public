@@ -1,0 +1,82 @@
+{
+  "id": "budget",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Budget",
+    "icon": "",
+    "description_en": "Budget planning — allocation, forecasting, variance analysis"
+  },
+  "execution": {
+    "agents": [
+      "cfo"
+    ],
+    "hub": "finance-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "period": {
+        "type": "string",
+        "enum": [
+          "monthly",
+          "quarterly",
+          "annual"
+        ]
+      },
+      "departments": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "total_budget": {
+        "type": "number"
+      },
+      "allocations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "department": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "number"
+            },
+            "percent": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "forecast": {
+        "type": "object"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

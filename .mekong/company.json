@@ -1,0 +1,34 @@
+{
+  "_schema_version": "1.0",
+  "_note": "Runtime company state — populated by /idea command or manual edit. Do not commit sensitive fields.",
+  "name": "",
+  "full_name": "",
+  "tagline": "",
+  "stage": "zero",
+  "model": "",
+  "industry": "",
+  "target_market": "",
+  "target_arr_usd": 0,
+  "target_arr_vnd": "",
+  "timeline_months": 24,
+  "icp": {
+    "primary": {
+      "segment": "",
+      "age_range": "",
+      "income": "",
+      "tech_savvy": "",
+      "pain_points": [],
+      "jobs_to_be_done": []
+    },
+    "secondary": {
+      "segment": "",
+      "pain_points": []
+    }
+  },
+  "products": {},
+  "pricing": {},
+  "moat": {},
+  "agents": {},
+  "okrs": [],
+  "next_commands": []
+}

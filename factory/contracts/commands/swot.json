@@ -1,0 +1,105 @@
+{
+  "id": "swot",
+  "version": "1.0.0",
+  "layer": "founder",
+  "chapter": "始計 — Initial Calculations",
+  "display": {
+    "name_en": "Swot",
+    "icon": "",
+    "description_en": "SWOT analysis — strengths, weaknesses, opportunities, threats"
+  },
+  "execution": {
+    "agents": [
+      "strategist",
+      "researcher"
+    ],
+    "hub": "founder-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string",
+        "description": "Company/product/market to analyze"
+      },
+      "focus": {
+        "type": "string",
+        "enum": [
+          "product",
+          "market",
+          "team",
+          "financial"
+        ],
+        "description": "Analysis focus area"
+      },
+      "competitors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Known competitors to compare"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "strengths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "weaknesses": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "opportunities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "threats": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "recommendation": {
+        "type": "string"
+      },
+      "confidence_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  },
+  "cascade": {
+    "triggers": [
+      {
+        "pattern": ".*",
+        "suggest": "plan",
+        "target_layer": "founder"
+      }
+    ]
+  },
+  "validation": {
+    "output_must_contain": [
+      "strengths",
+      "weaknesses"
+    ],
+    "min_output_length": 200,
+    "max_credit_cost": 5
+  }
+}

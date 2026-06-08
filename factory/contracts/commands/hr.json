@@ -1,0 +1,69 @@
+{
+  "id": "hr",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Hr",
+    "icon": "",
+    "description_en": "HR operations — hiring, onboarding, team management"
+  },
+  "execution": {
+    "agents": [
+      "coo"
+    ],
+    "hub": "hr-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "hire",
+          "onboard",
+          "review",
+          "offboard"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "action_items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "documents": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "timeline": {
+        "type": "string"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

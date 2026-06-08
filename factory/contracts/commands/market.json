@@ -1,0 +1,81 @@
+{
+  "id": "market",
+  "version": "1.0.0",
+  "layer": "ops",
+  "chapter": "九變 — Nine Variations",
+  "display": {
+    "name_en": "Market",
+    "icon": "",
+    "description_en": "Market analysis — trends, opportunities, competitive landscape"
+  },
+  "execution": {
+    "agents": [
+      "researcher",
+      "strategist"
+    ],
+    "hub": "business-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "industry": {
+        "type": "string"
+      },
+      "depth": {
+        "type": "string",
+        "enum": [
+          "quick",
+          "standard",
+          "deep"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "market_size": {
+        "type": "number"
+      },
+      "growth_rate": {
+        "type": "number"
+      },
+      "key_players": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "trends": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "opportunities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

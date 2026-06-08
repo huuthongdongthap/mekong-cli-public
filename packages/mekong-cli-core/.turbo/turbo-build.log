@@ -1,0 +1,40 @@
+
+> @mekongcli/cli-core@0.3.0 build /Users/mac/Downloads/mekong-cli-public/packages/mekong-cli-core
+> tsup src/cli/index.ts --format esm --dts
+
+CLI Building entry: src/cli/index.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Using tsup config: /Users/mac/Downloads/mekong-cli-public/packages/mekong-cli-core/tsup.config.ts
+CLI Target: es2022
+ESM Build start
+✘ [ERROR] Could not resolve "../../config/defaults.js"
+
+    src/cli/commands/kaizen.ts:19:31:
+      19 │ import { DEFAULT_CONFIG } from '../../config/defaults.js';
+         ╵                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../config/loader.js"
+
+    src/core/engine.ts:4:27:
+      4 │ import { loadConfig } from '../config/loader.js';
+        ╵                            ~~~~~~~~~~~~~~~~~~~~~
+
+ESM Build failed
+Error: Build failed with 2 errors:
+src/cli/commands/kaizen.ts:19:31: ERROR: Could not resolve "../../config/defaults.js"
+src/core/engine.ts:4:27: ERROR: Could not resolve "../config/loader.js"
+    at failureErrorWithLog (/Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:1476:15)
+    at /Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:945:25
+    at runOnEndCallbacks (/Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:1316:45)
+    at buildResponseToResult (/Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:943:7)
+    at /Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:970:16
+    at responseCallbacks.<computed> (/Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:622:9)
+    at handleIncomingPacket (/Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:677:12)
+    at Socket.readFromStdout (/Users/mac/Downloads/mekong-cli-public/node_modules/.pnpm/esbuild@0.24.2/node_modules/esbuild/lib/main.js:600:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+DTS Build start
+DTS ⚡️ Build success in 1880ms
+DTS dist/index.d.ts 93.00 B
+ ELIFECYCLE  Command failed with exit code 1.

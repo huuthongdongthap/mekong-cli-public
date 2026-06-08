@@ -1,0 +1,86 @@
+{
+  "id": "finance",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Finance",
+    "icon": "",
+    "description_en": "Financial analysis — P&L, cash flow, unit economics"
+  },
+  "execution": {
+    "agents": [
+      "cfo",
+      "data"
+    ],
+    "hub": "finance-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "period": {
+        "type": "string",
+        "enum": [
+          "monthly",
+          "quarterly",
+          "annual"
+        ]
+      },
+      "metrics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "mrr": {
+        "type": "number"
+      },
+      "arr": {
+        "type": "number"
+      },
+      "burn_rate": {
+        "type": "number"
+      },
+      "runway_months": {
+        "type": "number"
+      },
+      "unit_economics": {
+        "type": "object",
+        "properties": {
+          "ltv": {
+            "type": "number"
+          },
+          "cac": {
+            "type": "number"
+          },
+          "ltv_cac_ratio": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

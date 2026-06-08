@@ -1,0 +1,69 @@
+{
+  "id": "clean",
+  "version": "1.0.0",
+  "layer": "ops",
+  "chapter": "九變 — Nine Variations",
+  "display": {
+    "name_en": "Clean",
+    "icon": "",
+    "description_en": "Clean project — remove build artifacts, caches, temp files"
+  },
+  "execution": {
+    "agents": [
+      "devops"
+    ],
+    "hub": "ops-hub",
+    "complexity": "simple",
+    "timeout_ms": 120000,
+    "credit_cost": 0,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "build",
+            "cache",
+            "deps",
+            "all"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "files_removed": {
+        "type": "integer"
+      },
+      "space_freed_mb": {
+        "type": "number"
+      },
+      "paths_cleaned": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

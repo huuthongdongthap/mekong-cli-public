@@ -1,0 +1,81 @@
+{
+  "id": "sales",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Sales",
+    "icon": "",
+    "description_en": "Sales strategy — pipeline, outreach, closing"
+  },
+  "execution": {
+    "agents": [
+      "sales",
+      "cmo"
+    ],
+    "hub": "sales-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "target_segment": {
+        "type": "string"
+      },
+      "deal_size": {
+        "type": "number"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "icp": {
+        "type": "object",
+        "properties": {
+          "industry": {
+            "type": "string"
+          },
+          "company_size": {
+            "type": "string"
+          },
+          "pain_points": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "pipeline_stages": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "outreach_templates": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

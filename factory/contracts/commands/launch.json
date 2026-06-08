@@ -1,0 +1,91 @@
+{
+  "id": "launch",
+  "version": "1.0.0",
+  "layer": "founder",
+  "chapter": "始計 — Initial Calculations",
+  "display": {
+    "name_en": "Launch",
+    "icon": "",
+    "description_en": "Product launch — checklist, channels, announcements"
+  },
+  "execution": {
+    "agents": [
+      "cmo",
+      "pm"
+    ],
+    "hub": "business-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 3,
+    "requires_approval": true
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "channels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "launch_date": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "checklist": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "owner": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "announcements": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "metrics_to_track": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "cascade": {
+    "triggers": [
+      {
+        "pattern": ".*",
+        "suggest": "marketing",
+        "target_layer": "founder"
+      }
+    ]
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

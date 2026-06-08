@@ -1,0 +1,79 @@
+{
+  "id": "content",
+  "version": "1.0.0",
+  "layer": "business",
+  "chapter": "作戰 — Waging War",
+  "display": {
+    "name_en": "Content",
+    "icon": "",
+    "description_en": "Content creation — blog posts, social media, email sequences"
+  },
+  "execution": {
+    "agents": [
+      "editor",
+      "cmo"
+    ],
+    "hub": "marketing-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "content_type": {
+        "type": "string",
+        "enum": [
+          "blog",
+          "social",
+          "email",
+          "docs",
+          "newsletter"
+        ]
+      },
+      "tone": {
+        "type": "string",
+        "enum": [
+          "professional",
+          "casual",
+          "technical"
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string"
+      },
+      "word_count": {
+        "type": "integer"
+      },
+      "seo_keywords": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "cta": {
+        "type": "string"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": []
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}

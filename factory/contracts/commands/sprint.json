@@ -1,0 +1,91 @@
+{
+  "id": "sprint",
+  "version": "1.0.0",
+  "layer": "product",
+  "chapter": "謀攻 — Attack by Stratagem",
+  "display": {
+    "name_en": "Sprint",
+    "icon": "",
+    "description_en": "Sprint planning — backlog grooming, task breakdown, assignments"
+  },
+  "execution": {
+    "agents": [
+      "pm",
+      "planner"
+    ],
+    "hub": "product-hub",
+    "complexity": "standard",
+    "timeout_ms": 120000,
+    "credit_cost": 2,
+    "requires_approval": false
+  },
+  "input": {
+    "type": "object",
+    "required": [
+      "goal"
+    ],
+    "properties": {
+      "goal": {
+        "type": "string"
+      },
+      "sprint_duration_days": {
+        "type": "integer",
+        "default": 14
+      },
+      "team_capacity_hours": {
+        "type": "number"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "properties": {
+      "sprint_goal": {
+        "type": "string"
+      },
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "assignee": {
+              "type": "string"
+            },
+            "estimate_hours": {
+              "type": "number"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low"
+              ]
+            }
+          }
+        }
+      },
+      "total_points": {
+        "type": "integer"
+      }
+    }
+  },
+  "cascade": {
+    "triggers": [
+      {
+        "pattern": ".*",
+        "suggest": "cook",
+        "target_layer": "product"
+      }
+    ]
+  },
+  "validation": {
+    "output_must_contain": [],
+    "min_output_length": 50,
+    "max_credit_cost": 5
+  }
+}
